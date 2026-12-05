@@ -100,13 +100,31 @@ const projectItems = document.querySelectorAll(".project-item");
 filterButtons.forEach((button) => {
   button.addEventListener("click", () => {
     filterButtons.forEach((btn) => btn.classList.toggle("active", btn === button));
+    let visibleCount = 0;
     projectItems.forEach((item) => {
       const categories = item.dataset.category?.trim().split(/\s+/) ?? [];
       const match = button.dataset.filter === "all" || categories.includes(button.dataset.filter);
       item.classList.toggle("d-none", !match);
+      if (match) {
+        visibleCount += 1;
+        item.classList.remove("is-visible");
+        window.requestAnimationFrame(() => item.classList.add("is-visible"));
+      }
     });
+    document.getElementById("projectCount").textContent = visibleCount;
   });
 });
+
+/* ===== Reveal project dengan gerakan kecil saat masuk viewport ===== */
+const projectObserver = new IntersectionObserver((entries, observer) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add("is-visible");
+    observer.unobserve(entry.target);
+  });
+}, { threshold: 0.12 });
+
+projectItems.forEach((item) => projectObserver.observe(item));
 
 /* ===== Modal preview project ===== */
 document.getElementById("projectModal").addEventListener("show.bs.modal", (event) => {

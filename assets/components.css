@@ -21,7 +21,7 @@
 /* ---------- Tombol kembali ke atas ---------- */
 .back-to-top {
   position: fixed;
-  right: 1.25rem;
+  left: 1.25rem;
   bottom: 1.25rem;
   z-index: 1030;
   display: grid;
@@ -163,5 +163,10 @@
 
   .hero-item {
     opacity: 1;
+  }
+
+  .project-item {
+    opacity: 1;
+    transform: none;
   }
 }

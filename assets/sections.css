@@ -50,6 +50,7 @@
   border: 2px solid var(--ink);
 }
 
+
 /* Satu urutan animasi saat halaman dibuka */
 .hero-item {
   opacity: 0;
@@ -157,20 +158,53 @@
 }
 
 /* ---------- Skill badge (chip) ---------- */
+.skills-panel {
+  margin-top: 1.75rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 2px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
 .skill-badge {
-  padding: 4px 12px;
-  font-size: 11px;
+  padding: 8px 18px;
+  font-size: 13px;
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.6;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink);
   background: transparent;
   border: 2px solid var(--ink);
+  cursor: default;
+  transition:
+    transform 0.18s ease,
+    color 0.18s ease,
+    background 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
 }
 
 .skill-badge i {
-  margin-right: 0.35rem;
+  margin-right: 0.5rem;
+  font-size: 1.15em;
+  display: inline-block;
+  transition: transform 0.18s ease;
+}
+
+.skill-badge:hover {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+  box-shadow: 3px 3px 0 var(--red);
+  transform: translateY(-4px) rotate(-1deg);
+}
+
+.skill-badge:nth-child(even):hover {
+  transform: translateY(-4px) rotate(1deg);
+}
+
+.skill-badge:hover i {
+  transform: scale(1.18) rotate(-6deg);
 }
 
 /* ---------- Filter project (filter chip) ---------- */
@@ -198,7 +232,48 @@
 }
 
 /* ---------- Kartu project (card default) ---------- */
+.project-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--line-md);
+}
+
+.project-count {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.project-count b {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.project-item {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s ease;
+}
+
+.project-item.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.project-item:nth-child(2) { transition-delay: 0.08s; }
+.project-item:nth-child(3) { transition-delay: 0.16s; }
+.project-item:nth-child(4) { transition-delay: 0.24s; }
+
 .project-card {
+  position: relative;
   padding: 0;
   font-family: inherit;
   color: var(--ink);
@@ -207,11 +282,17 @@
   border-radius: 0;
   box-shadow: none;
   cursor: pointer;
-  transition: border-color 0.15s;
+  overflow: visible;
+  transition:
+    border-color 0.18s ease,
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
 }
 
 .project-card:hover {
   border-color: var(--ink);
+  transform: translate(-3px, -3px);
+  box-shadow: 6px 6px 0 var(--ink);
 }
 
 .project-card .card-img-top {
@@ -220,11 +301,16 @@
   object-fit: cover;
   border-radius: 0;
   border-bottom: 2px solid var(--line);
-  transition: border-color 0.15s;
+  filter: saturate(0.88);
+  transition:
+    border-color 0.18s ease,
+    filter 0.25s ease,
+    transform 0.35s ease;
 }
 
 .project-card:hover .card-img-top {
   border-bottom-color: var(--ink);
+  filter: saturate(1);
 }
 
 .project-card .card-body {
@@ -233,9 +319,44 @@
 }
 
 .project-card .card-text {
+  min-height: 3em;
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.5;
+}
+
+.project-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1.25rem;
+  padding-top: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-top: 1px solid var(--line-md);
+}
+
+.project-card-footer i {
+  font-size: 1.15rem;
+  transition: transform 0.18s ease;
+}
+
+.project-card:hover .project-card-footer i {
+  transform: translate(3px, -3px);
+}
+
+@media (max-width: 575.98px) {
+  .project-toolbar {
+    align-items: flex-start;
+  }
+
+  .project-card:hover {
+    transform: none;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
 }
 
 .project-tag {
